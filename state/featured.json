@@ -70,6 +70,16 @@
       "slug": "base-camp-first-ten-customers-who-would-miss-you",
       "issue": "2026-11-16",
       "title": "Base Camp: First, Ten Customers Who Would Miss You"
+    },
+    {
+      "slug": "the-punch-list-what-has-to-be-finished-before-you-launch-and-what-can-ship-rough",
+      "issue": "2026-11-23",
+      "title": "The Punch List: What Has to Be Finished Before You Launch (and What Can Ship Rough)"
+    },
+    {
+      "slug": "ballast-the-boring-habits-that-keep-a-small-team-steady",
+      "issue": "2026-11-23",
+      "title": "Ballast: The Boring Habits That Keep a Small Team Steady"
     }
   ],
   "founders": [
@@ -152,6 +162,26 @@
       "id": "cmuejrx2q0i660616muos127h",
       "issue": "2026-11-16",
       "name": "Suzuki"
+    },
+    {
+      "id": "cmubb0ayn0k100600xzu3ox27",
+      "issue": "2026-11-23",
+      "name": "Assaf"
+    },
+    {
+      "id": "cmub0t4kd097j0600kt96rh38",
+      "issue": "2026-11-23",
+      "name": "Brian"
+    },
+    {
+      "id": "cmu90bn4w0fef0629ej6t0oun",
+      "issue": "2026-11-23",
+      "name": "Tayo"
+    },
+    {
+      "id": "cmu8w54910e7f0629vazj6zz8",
+      "issue": "2026-11-23",
+      "name": "Hatem"
     }
   ],
   "issues": {
@@ -235,6 +265,24 @@
         "3z9f1525e7c62c62fdb80ebb9004be5d0aef18fede3dabc7f205e6838e32b4710c"
       ],
       "campaign_key": "3z30bd3729ce6474bad5eda4978f54ed70801c4ddcd4b3a9157b144786d699e05b"
+    },
+    "2026-11-23": {
+      "subject": "Build Sheet: Steady habits, short punch lists",
+      "preheader": "Plus: two one-page tests for a bad week and for launch day.",
+      "community_count_raw": 32936,
+      "community_count_display": "32,500+",
+      "posts": [
+        "the-punch-list-what-has-to-be-finished-before-you-launch-and-what-can-ship-rough",
+        "ballast-the-boring-habits-that-keep-a-small-team-steady"
+      ],
+      "founders": [
+        "cmubb0ayn0k100600xzu3ox27",
+        "cmub0t4kd097j0600kt96rh38",
+        "cmu90bn4w0fef0629ej6t0oun",
+        "cmu8w54910e7f0629vazj6zz8"
+      ],
+      "pages_path": "2026-11-23.html",
+      "needs_edit": false
     }
   }
 }
