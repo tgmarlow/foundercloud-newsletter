@@ -80,6 +80,16 @@
       "slug": "ballast-the-boring-habits-that-keep-a-small-team-steady",
       "issue": "2026-11-23",
       "title": "Ballast: The Boring Habits That Keep a Small Team Steady"
+    },
+    {
+      "slug": "dont-cyber-monday-your-startup-skip-the-sale-and-learn-what-youre-worth",
+      "issue": "2026-11-30",
+      "title": "Don't Cyber Monday Your Startup: Skip the Sale and Learn What You're Worth"
+    },
+    {
+      "slug": "seconds-why-some-customers-come-back-for-more-and-others-stop-at-one-plate",
+      "issue": "2026-11-30",
+      "title": "Seconds: Why Some Customers Come Back for More (and Others Stop at One Plate)"
     }
   ],
   "founders": [
@@ -182,6 +192,26 @@
       "id": "cmu8w54910e7f0629vazj6zz8",
       "issue": "2026-11-23",
       "name": "Hatem"
+    },
+    {
+      "id": "cmwxv6cyq0egl0683efmhv5uw",
+      "issue": "2026-11-30",
+      "name": "Kenta"
+    },
+    {
+      "id": "cmwxn43fg0c410683us2fwe2d",
+      "issue": "2026-11-30",
+      "name": "Alexander"
+    },
+    {
+      "id": "cmwxkr3qa0aef06837rsejwz1",
+      "issue": "2026-11-30",
+      "name": "Marco"
+    },
+    {
+      "id": "cmwwia1k900tg0683vogftxpo",
+      "issue": "2026-11-30",
+      "name": "Stephan"
     }
   ],
   "issues": {
@@ -284,6 +314,24 @@
       "pages_path": "2026-11-23.html",
       "needs_edit": false,
       "campaign_key": "3zcfa2ece3fd541d8e53ff195aac8b60a26a5f29b014e8589c751ce8ca3fbc9ea4"
+    },
+    "2026-11-30": {
+      "subject": "Build Sheet: Second plates and sharp tools",
+      "preheader": "Plus: a three-question test to run on your last ten signups.",
+      "community_count_raw": 33069,
+      "community_count_display": "33,000+",
+      "posts": [
+        "dont-cyber-monday-your-startup-skip-the-sale-and-learn-what-youre-worth",
+        "seconds-why-some-customers-come-back-for-more-and-others-stop-at-one-plate"
+      ],
+      "founders": [
+        "cmwxv6cyq0egl0683efmhv5uw",
+        "cmwxn43fg0c410683us2fwe2d",
+        "cmwxkr3qa0aef06837rsejwz1",
+        "cmwwia1k900tg0683vogftxpo"
+      ],
+      "pages_path": "2026-11-30.html",
+      "needs_edit": false
     }
   }
 }
