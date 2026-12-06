@@ -90,6 +90,16 @@
       "slug": "seconds-why-some-customers-come-back-for-more-and-others-stop-at-one-plate",
       "issue": "2026-11-30",
       "title": "Seconds: Why Some Customers Come Back for More (and Others Stop at One Plate)"
+    },
+    {
+      "slug": "the-cofounder-check-in-five-honest-questions-to-ask-each-other-before-january",
+      "issue": "2026-12-07",
+      "title": "The Cofounder Check-In: Five Honest Questions to Ask Each Other Before January"
+    },
+    {
+      "slug": "the-swiss-army-knife-is-dead-why-the-2026-winner-is-a-vertical-ai-scalpel",
+      "issue": "2026-12-07",
+      "title": "The Swiss Army Knife is Dead: Why the 2026 Winner is a Vertical AI Scalpel"
     }
   ],
   "founders": [
@@ -212,6 +222,26 @@
       "id": "cmwwia1k900tg0683vogftxpo",
       "issue": "2026-11-30",
       "name": "Stephan"
+    },
+    {
+      "id": "cmww2gcom0eit0606c2qqn0km",
+      "issue": "2026-12-07",
+      "name": "Kurt"
+    },
+    {
+      "id": "cmwtzkd8k03zj0630e0t8irbs",
+      "issue": "2026-12-07",
+      "name": "Anna"
+    },
+    {
+      "id": "cmwt8a67b0a7u0615zrt2nuu2",
+      "issue": "2026-12-07",
+      "name": "Niketan"
+    },
+    {
+      "id": "cmwt01z4r07od0615lsapzm8r",
+      "issue": "2026-12-07",
+      "name": "Hina"
     }
   ],
   "issues": {
@@ -333,6 +363,24 @@
       "pages_path": "2026-11-30.html",
       "needs_edit": false,
       "campaign_key": "3z1223ef380d1d5d6f40b5491486e7f34168f4768ed75733f5f815062c0c5c8ae7"
+    },
+    "2026-12-07": {
+      "subject": "Build Sheet: Sharp tools and loyal fans",
+      "preheader": "Plus: a five-name test for whether your users would show up for you.",
+      "community_count_raw": 33067,
+      "community_count_display": "33,000+",
+      "posts": [
+        "the-cofounder-check-in-five-honest-questions-to-ask-each-other-before-january",
+        "the-swiss-army-knife-is-dead-why-the-2026-winner-is-a-vertical-ai-scalpel"
+      ],
+      "founders": [
+        "cmww2gcom0eit0606c2qqn0km",
+        "cmwtzkd8k03zj0630e0t8irbs",
+        "cmwt8a67b0a7u0615zrt2nuu2",
+        "cmwt01z4r07od0615lsapzm8r"
+      ],
+      "pages_path": "2026-12-07.html",
+      "needs_edit": false
     }
   }
 }
