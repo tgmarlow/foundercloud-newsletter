@@ -24,6 +24,7 @@ from newsletter.select import (
     merge_historical,
     selection_rules,
     select_founders,
+    pinned_post_slugs,
     select_posts,
     used_founder_ids,
     used_slugs,
@@ -259,7 +260,14 @@ def _recorded_ids(values) -> list[str]:
     return ids
 
 
-def _load_recorded(fetch_page, page_size: int, max_pages: int, id_key: str, wanted: list[str]) -> dict[str, dict]:
+def _load_recorded(
+    fetch_page,
+    page_size: int,
+    max_pages: int,
+    id_key: str,
+    wanted: list[str],
+    missing_error: str | None = None,
+) -> dict[str, dict]:
     """Page the public API until every recorded id is found."""
     needed = set(wanted)
     rows = _collect_pages(
@@ -272,6 +280,8 @@ def _load_recorded(fetch_page, page_size: int, max_pages: int, id_key: str, want
     found = {str(row.get(id_key) or ""): row for row in rows}
     missing = [ident for ident in wanted if ident not in found]
     if missing:
+        if missing_error:
+            raise RuntimeError(missing_error.format(ids=", ".join(missing)))
         raise RuntimeError(
             f"Could not reload recorded {id_key}s for this issue: {', '.join(missing)}"
         )
@@ -333,22 +343,44 @@ def build_issue(root: Path, date: str, client: FounderCloudClient | None = None)
         warnings: list[str] = []
     else:
         used_posts = used_slugs(state, date)
-        articles = _collect_pages(
-            lambda size, skip: client.blog_page(size, skip),
-            page_size=20,
-            max_pages=10,
-            id_key="slug",
-            enough=lambda rows: sum(
-                1 for row in rows if row.get("slug") not in used_posts and _usable_post(row)
+        pinned = pinned_post_slugs(override)
+        if pinned:
+            posts_by_slug = _load_recorded(
+                lambda size, skip: client.blog_page(size, skip),
+                page_size=20,
+                max_pages=15,
+                id_key="slug",
+                wanted=pinned,
+                missing_error="Pinned post not found in the blog API: {ids}.",
             )
-            >= int(config["posts_per_issue"]),
-        )
-        posts_raw, warnings = select_posts(
-            articles,
-            used_posts,
-            int(config["posts_per_issue"]),
-        )
-        posts = [format_post(article, config["blog_url_template"]) for article in posts_raw]
+            posts = []
+            for slug in pinned:
+                article = posts_by_slug[slug]
+                if article.get("approved") is False:
+                    raise RuntimeError(f"Pinned post {slug!r} is not approved.")
+                if not _usable_post(article):
+                    raise RuntimeError(
+                        f"Pinned post {slug!r} is missing a title or a blurb long enough to feature."
+                    )
+                posts.append(format_post(article, config["blog_url_template"]))
+            warnings = []
+        else:
+            articles = _collect_pages(
+                lambda size, skip: client.blog_page(size, skip),
+                page_size=20,
+                max_pages=10,
+                id_key="slug",
+                enough=lambda rows: sum(
+                    1 for row in rows if row.get("slug") not in used_posts and _usable_post(row)
+                )
+                >= int(config["posts_per_issue"]),
+            )
+            posts_raw, warnings = select_posts(
+                articles,
+                used_posts,
+                int(config["posts_per_issue"]),
+            )
+            posts = [format_post(article, config["blog_url_template"]) for article in posts_raw]
 
         used_founders = used_founder_ids(state, date)
         rules = selection_rules(config)

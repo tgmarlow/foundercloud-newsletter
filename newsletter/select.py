@@ -86,6 +86,29 @@ def _usable_post(article: dict) -> bool:
     return len(clean_text(article.get("shortDescription"))) >= 40
 
 
+def pinned_post_slugs(override: dict) -> list[str] | None:
+    """Slugs from an optional `featured` list, in the order given.
+
+    None means the key was omitted and the caller should auto-select.
+    """
+    if "featured" not in override or override.get("featured") is None:
+        return None
+    raw = override["featured"]
+    if isinstance(raw, str):
+        raw = [raw]
+    if not isinstance(raw, list) or not raw:
+        raise RuntimeError("featured must be a non-empty list of blog post slugs")
+    slugs: list[str] = []
+    for item in raw:
+        slug = clean_text(item)
+        if not slug:
+            raise RuntimeError("featured must be a non-empty list of blog post slugs")
+        if slug in slugs:
+            raise RuntimeError(f"featured lists {slug!r} more than once")
+        slugs.append(slug)
+    return slugs
+
+
 def select_posts(articles: list[dict], used: set[str], count: int) -> tuple[list[dict], list[str]]:
     """Prefer unused posts. Fill from already-featured posts only if needed.
 

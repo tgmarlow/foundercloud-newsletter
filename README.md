@@ -4,7 +4,7 @@ Weekly newsletter pipeline for [FounderCloud](https://www.foundercloud.com/). Ev
 
 ## What a run does
 
-1. Pulls the latest approved blog posts from `https://api.starthawk.io/` (`blogArticles`, `orderBy: "date_DESC"`), preferring slugs not already listed in `state/featured.json`.
+1. Pulls the latest approved blog posts from `https://api.starthawk.io/` (`blogArticles`, `orderBy: "date_DESC"`), preferring slugs not already listed in `state/featured.json`. A `featured` list in that week's content file replaces this selection.
 2. Picks 3–4 recent public founder profiles (`usersLookingForCofounder`) that have a name, location, Cloudinary photo, at least one skill, and a pitch, and that have not been featured before. Email addresses written into a pitch are removed. Profiles whose public text recruits minors are skipped. New selections also skip blurbs that fail `founder_blurb` in `newsletter.config.yml` (too short, mostly lowercase, jokes, personal money asks, spam, or no description of what they bring or are building) and any id in `exclude_founder_ids`. Each skip is printed with the reason. Re-rendering a recorded issue keeps that issue's founders.
 3. Reads the community count from `usersLookingForCofounderConnection` and shows it floored to the nearest 500 with a plus (`32,949` → `32,500+`). The exact count is in an HTML comment and in the state file.
 4. Fills the hook, quote, subject, and preheader from `content/YYYY-MM-DD.yml`. If that file is missing, a required field is empty, or the rendered issue still contains `[EDIT ME]`, the run stays green but sets `copy_ready=false`. Nothing is committed, Pages is not updated, and no Zoho draft is created. An existing `issues/YYYY-MM-DD.html` is left as it is.
@@ -62,11 +62,19 @@ hook:
 quote:
   text: "Winners embrace hard work."
   attribution: Lou Holtz
+# Optional. Pins these posts, in this order, instead of auto-selecting.
+# Each slug must exist in the blog API and be approved. Already-featured
+# slugs are allowed. Omit `featured` to keep automatic selection.
+# featured:
+#   - the-unrelated-shop-borrow-a-working-rule-from-an-industry-that-doesnt-compete-with-you
+#   - the-cofounder-check-in-five-honest-questions-to-ask-each-other-before-january
 # Optional. Omit to use the rounded live count.
 # community_count: "32,500+"
 ```
 
 `hook` can also be one multi-paragraph string. `quote` can be a single string.
+
+`featured` is optional. When it is present, those slugs are the issue's posts, in the order listed, including a slug that was already featured on an earlier date. A slug that the API does not return, or that is not approved, fails the build. Put `featured` in the file before that date's first successful render. A later re-run of the same date keeps the posts already recorded for it.
 
 To keep a post or founder out of future issues, add them to `state/featured.json` (`posts[].slug` or `founders[].id`) before the run. Slugs already sent in the May 4, Jul 8, and Sep 12 issues are seeded in code. Founder ids from those issues were not in the redacted mail, so they are not seeded.
 

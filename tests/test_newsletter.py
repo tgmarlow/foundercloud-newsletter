@@ -26,6 +26,7 @@ from newsletter.select import (
     format_founder,
     format_post,
     is_complete_founder,
+    pinned_post_slugs,
     select_founders,
     select_posts,
     selection_rules,
@@ -157,6 +158,54 @@ class SelectionTests(unittest.TestCase):
         chosen, warnings = select_posts(articles, {"old"}, 2)
         self.assertEqual([item["slug"] for item in chosen], ["new-one", "new-two"])
         self.assertEqual(warnings, [])
+
+    def test_featured_pins_posts_in_order_including_already_used(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "templates").mkdir()
+            shutil.copy(ROOT / "templates" / "build_sheet.html.j2", root / "templates" / "build_sheet.html.j2")
+            shutil.copy(ROOT / "newsletter.config.yml", root / "newsletter.config.yml")
+            _write_copy(root, "2026-12-14")
+            used = HISTORICAL_POSTS[0]["slug"]
+            path = root / "content" / "2026-12-14.yml"
+            path.write_text(
+                path.read_text(encoding="utf-8")
+                + "featured:\n"
+                + "  - fresh-beta\n"
+                + f"  - {used}\n",
+                encoding="utf-8",
+            )
+            summary = build_issue(root, "2026-12-14", FakeClient())
+            state = json.loads((root / "state" / "featured.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["issues"]["2026-12-14"]["posts"], ["fresh-beta", used])
+            self.assertTrue(summary["copy_ready"])
+            html = (root / "issues" / "2026-12-14.html").read_text(encoding="utf-8")
+            self.assertLess(html.index("Fresh Beta"), html.index(HISTORICAL_POSTS[0]["title"]))
+            self.assertNotIn("fresh-alpha", html)
+
+            _write_copy(root, "2026-12-21")
+            missing_path = root / "content" / "2026-12-21.yml"
+            missing_path.write_text(
+                missing_path.read_text(encoding="utf-8") + "featured:\n  - not-a-real-slug\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(RuntimeError) as missing:
+                build_issue(root, "2026-12-21", FakeClient())
+            self.assertIn("not-a-real-slug", str(missing.exception))
+            self.assertIn("not found", str(missing.exception).lower())
+            self.assertFalse((root / "issues" / "2026-12-21.html").exists())
+
+            missing_path.write_text(
+                missing_path.read_text(encoding="utf-8").replace(
+                    "featured:\n  - not-a-real-slug\n",
+                    "featured:\n  - hidden\n",
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(RuntimeError) as unapproved:
+                build_issue(root, "2026-12-21", FakeClient())
+            self.assertIn("not approved", str(unapproved.exception))
+            self.assertIsNone(pinned_post_slugs({"subject": "x"}))
 
     def test_backfills_when_unused_posts_run_out(self):
         articles = [_article("only", "Only: One")]
