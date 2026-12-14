@@ -100,6 +100,11 @@
       "slug": "the-swiss-army-knife-is-dead-why-the-2026-winner-is-a-vertical-ai-scalpel",
       "issue": "2026-12-07",
       "title": "The Swiss Army Knife is Dead: Why the 2026 Winner is a Vertical AI Scalpel"
+    },
+    {
+      "slug": "the-unrelated-shop-borrow-a-working-rule-from-an-industry-that-doesnt-compete-with-you",
+      "issue": "2026-12-14",
+      "title": "The Unrelated Shop: Borrow a Working Rule from an Industry That Doesn't Compete With You"
     }
   ],
   "founders": [
@@ -242,6 +247,26 @@
       "id": "cmwt01z4r07od0615lsapzm8r",
       "issue": "2026-12-07",
       "name": "Hina"
+    },
+    {
+      "id": "cmxeif0sv04ku0676qcaw3vnl",
+      "issue": "2026-12-14",
+      "name": "Frederick"
+    },
+    {
+      "id": "cmxdm08bn0bbn0617fqpj8c2d",
+      "issue": "2026-12-14",
+      "name": "Bryan"
+    },
+    {
+      "id": "cmxc4fai207z10678uhurfxhd",
+      "issue": "2026-12-14",
+      "name": "Robson"
+    },
+    {
+      "id": "cmx7ni6td06yn0634ftw9m9wb",
+      "issue": "2026-12-14",
+      "name": "Michael"
     }
   ],
   "issues": {
@@ -382,6 +407,24 @@
       "pages_path": "2026-12-07.html",
       "needs_edit": false,
       "campaign_key": "3z0dc7c5fa6b95c55682d8e9214f10ccb39bd7550ac4860e927c8a436a21701df5"
+    },
+    "2026-12-14": {
+      "subject": "Build Sheet: What a meatpacker taught Henry Ford",
+      "preheader": "Plus: five honest questions to ask your cofounder before January.",
+      "community_count_raw": 33088,
+      "community_count_display": "33,000+",
+      "posts": [
+        "the-unrelated-shop-borrow-a-working-rule-from-an-industry-that-doesnt-compete-with-you",
+        "the-cofounder-check-in-five-honest-questions-to-ask-each-other-before-january"
+      ],
+      "founders": [
+        "cmxeif0sv04ku0676qcaw3vnl",
+        "cmxdm08bn0bbn0617fqpj8c2d",
+        "cmxc4fai207z10678uhurfxhd",
+        "cmx7ni6td06yn0634ftw9m9wb"
+      ],
+      "pages_path": "2026-12-14.html",
+      "needs_edit": false
     }
   }
 }
