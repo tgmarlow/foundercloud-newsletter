@@ -105,6 +105,16 @@
       "slug": "the-unrelated-shop-borrow-a-working-rule-from-an-industry-that-doesnt-compete-with-you",
       "issue": "2026-12-14",
       "title": "The Unrelated Shop: Borrow a Working Rule from an Industry That Doesn't Compete With You"
+    },
+    {
+      "slug": "the-year-end-teardown-one-hour-to-decide-what-to-stop-what-to-double-down-on-and-what-to-watch-in-2027",
+      "issue": "2026-12-21",
+      "title": "The Year-End Teardown: One Hour to Decide What to Stop, What to Double Down On, and What to Watch in 2027"
+    },
+    {
+      "slug": "the-two-week-trial-a-small-real-project-before-you-commit-to-a-cofounder",
+      "issue": "2026-12-21",
+      "title": "The Two-Week Trial: A Small Real Project Before You Commit to a Cofounder"
     }
   ],
   "founders": [
@@ -267,6 +277,26 @@
       "id": "cmx7ni6td06yn0634ftw9m9wb",
       "issue": "2026-12-14",
       "name": "Michael"
+    },
+    {
+      "id": "cmxq3ujqd0tkr0603r9g8uuf6",
+      "issue": "2026-12-21",
+      "name": "Natalia"
+    },
+    {
+      "id": "cmxphelz801sq0603cnq8xiab",
+      "issue": "2026-12-21",
+      "name": "Steven"
+    },
+    {
+      "id": "cmxphdvy001rb06037kmer4sd",
+      "issue": "2026-12-21",
+      "name": "Christopher"
+    },
+    {
+      "id": "cmxox3m7a1cqk0699op7ue5sa",
+      "issue": "2026-12-21",
+      "name": "Isaiah"
     }
   ],
   "issues": {
@@ -426,6 +456,24 @@
       "pages_path": "2026-12-14.html",
       "needs_edit": false,
       "campaign_key": "3za1420c820948a1bdf8f3e00a181b9515e009c0a975dbb5db3e08bf22a2be8d77"
+    },
+    "2026-12-21": {
+      "subject": "Build Sheet: One hour to decide what to stop",
+      "preheader": "Plus: a two-week trial to run before you commit to a cofounder.",
+      "community_count_raw": 33110,
+      "community_count_display": "33,000+",
+      "posts": [
+        "the-year-end-teardown-one-hour-to-decide-what-to-stop-what-to-double-down-on-and-what-to-watch-in-2027",
+        "the-two-week-trial-a-small-real-project-before-you-commit-to-a-cofounder"
+      ],
+      "founders": [
+        "cmxq3ujqd0tkr0603r9g8uuf6",
+        "cmxphelz801sq0603cnq8xiab",
+        "cmxphdvy001rb06037kmer4sd",
+        "cmxox3m7a1cqk0699op7ue5sa"
+      ],
+      "pages_path": "2026-12-21.html",
+      "needs_edit": false
     }
   }
 }
