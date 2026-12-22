@@ -79,8 +79,9 @@ def redact(text: str) -> str:
 def issue_preheader(root: Path, issue_date: str) -> str:
     """Inbox preview from content/YYYY-MM-DD.yml.
 
-    Zoho does not copy the hidden preheader div in the imported HTML into the
-    campaign's preheader field, so createCampaign has to receive it directly.
+    The rendered HTML does not include a hidden preheader. Zoho's native
+    Preheader field is filled in the web editor each week; createCampaign
+    currently ignores the preheader parameter.
     """
     override = load_override(root / "content" / f"{issue_date}.yml")
     return clean_text(override.get("preheader") or "")
@@ -105,8 +106,8 @@ def campaign_form(
         )
     # Documented v1.1 names: topicId, subject, from_email, from_name,
     # campaignname, list_details, content_url, resfmt.
-    # `preheader` is the campaign-record field (the inbox preview). It is not
-    # in the short help table, and the HTML import leaves it blank.
+    # `preheader` is sent from the YAML copy. Zoho currently ignores it on
+    # createCampaign; fill the native Preheader field in the web editor.
     fields = {
         "resfmt": "JSON",
         "campaignname": f"Build Sheet {issue_date}",
