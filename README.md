@@ -47,7 +47,7 @@ Create an EU server-based OAuth client (Zoho API Console, data center **EU**) wi
 
 If any required secret is missing, the Zoho job prints a skip message and exits 0. The HTML is still published.
 
-Token refresh and `createCampaign` send parameters in a form-encoded **body** (`resfmt=JSON`). The body includes `topicId` from `ZOHO_TOPIC_ID` and `preheader` from `content/YYYY-MM-DD.yml`. Zoho's HTML import does not fill the campaign preheader, so that field has to be sent on its own. `createCampaign` does not send the email. A later run for the same date sees `campaign_key` and does not create a second draft. Zoho does not re-import HTML into that draft: edit the draft in Zoho, or delete `campaign_key` for that date and re-run to make a new unsent draft.
+Token refresh and `createCampaign` send parameters in a form-encoded **body** (`resfmt=JSON`). The body includes `topicId` from `ZOHO_TOPIC_ID`. The weekly preheader stays in `content/YYYY-MM-DD.yml` and is printed in the Zoho job log. Zoho's `createCampaign` API currently ignores the `preheader` parameter, so paste that week's preheader into Zoho Campaigns' native Preheader field in the web editor before sending. The rendered HTML does not include a hidden preheader: once the native field is filled, that hidden text would show the snippet twice in inbox previews. `createCampaign` does not send the email. A later run for the same date sees `campaign_key` and does not create a second draft. Zoho does not re-import HTML into that draft: edit the draft in Zoho, or delete `campaign_key` for that date and re-run to make a new unsent draft.
 
 ## Edit a week before it sends
 
@@ -97,7 +97,7 @@ python -m unittest discover -s tests
 
 ## Layout
 
-`templates/build_sheet.html.j2` follows the Sep 12 issue: 600px table, logo, blue hero, hook, From the Blog (two posts), The Matchboard (3–4 cards), quote, community line, Tom's sign-off, signature, LinkedIn and Instagram, then the Zoho footer.
+`templates/build_sheet.html.j2` follows the Sep 12 issue: 600px table, logo, blue hero, hook, From the Blog (two posts), The Matchboard (3–4 cards), quote, community line, Tom's sign-off, signature, LinkedIn and Instagram, then the Zoho footer. The inbox preheader is not rendered into this HTML; it is authored in `content/YYYY-MM-DD.yml` and entered in Zoho's native Preheader field.
 
 Public links point at foundercloud.com (home, `/blog/post/<slug>`, `/profile/<id>`, `/find-a-co-founder`). Logo, signature, and social icons are copied into `issues/assets/` from the Sep 12 campaign CDN so later issues do not depend on that campaign's asset id. Image `src`s are absolute Pages URLs so Zoho's content import can fetch them.
 

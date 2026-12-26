@@ -350,11 +350,18 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn("foundercloud-logo.png", html)
             self.assertNotIn(HISTORICAL_POSTS[0]["slug"], html)
             self.assertNotIn("[edit me]", html.casefold())
+            self.assertNotIn("display:none", html)
+            self.assertNotIn("mso-hide:all", html)
+            self.assertNotIn("Plus: a finished preheader for this issue.", html)
             self.assertFalse(summary["needs_edit"])
             self.assertEqual(summary["pages_url"], "https://tgmarlow.github.io/foundercloud-newsletter/2026-10-28.html")
 
             state_path = root / "state" / "featured.json"
             state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                state["issues"]["2026-10-28"]["preheader"],
+                "Plus: a finished preheader for this issue.",
+            )
             state["issues"]["2026-10-28"]["campaign_key"] = "keep-me"
             state_path.write_text(json.dumps(state), encoding="utf-8")
             build_issue(root, "2026-10-28", FakeClient())
@@ -459,6 +466,29 @@ class RenderTests(unittest.TestCase):
             kept.write_text("GOOD ISSUE", encoding="utf-8")
             _write_copy(root, "2026-12-07", "[edit me] Build Sheet: Still a placeholder")
             summary_result = build_issue(root, "2026-12-07", FakeClient())
+            self.assertFalse(summary_result["copy_ready"])
+            self.assertEqual(kept.read_text(encoding="utf-8"), "GOOD ISSUE")
+            self.assertFalse((root / "state").exists())
+
+    def test_missing_preheader_skips_publish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "templates").mkdir()
+            shutil.copy(ROOT / "templates" / "build_sheet.html.j2", root / "templates" / "build_sheet.html.j2")
+            shutil.copy(ROOT / "newsletter.config.yml", root / "newsletter.config.yml")
+            kept = root / "issues" / "2026-12-14.html"
+            kept.parent.mkdir()
+            kept.write_text("GOOD ISSUE", encoding="utf-8")
+            _write_copy(root, "2026-12-14")
+            path = root / "content" / "2026-12-14.yml"
+            path.write_text(
+                path.read_text(encoding="utf-8").replace(
+                    'preheader: "Plus: a finished preheader for this issue."\n',
+                    "",
+                ),
+                encoding="utf-8",
+            )
+            summary_result = build_issue(root, "2026-12-14", FakeClient())
             self.assertFalse(summary_result["copy_ready"])
             self.assertEqual(kept.read_text(encoding="utf-8"), "GOOD ISSUE")
             self.assertFalse((root / "state").exists())
